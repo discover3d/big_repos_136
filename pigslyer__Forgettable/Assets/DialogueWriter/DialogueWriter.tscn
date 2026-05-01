@@ -1,0 +1,197 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Scenes/Props/DialoguePlayer.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Assets/DialogueWriter/DialogueWriter.gd" type="Script" id=2]
+[ext_resource path="res://Scenes/Player/SayLine.gd" type="Script" id=3]
+[ext_resource path="res://Assets/Stoke-Regular.ttf" type="DynamicFontData" id=4]
+
+[sub_resource type="DynamicFont" id=5]
+extra_spacing_bottom = -5
+font_data = ExtResource( 4 )
+
+[sub_resource type="InputEventKey" id=1]
+scancode = 83
+
+[sub_resource type="ShortCut" id=2]
+shortcut = SubResource( 1 )
+
+[sub_resource type="InputEventKey" id=3]
+shift = true
+control = true
+command = true
+scancode = 83
+
+[sub_resource type="ShortCut" id=4]
+shortcut = SubResource( 3 )
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="TextEdit" type="TextEdit" parent="."]
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_right = 390.0
+custom_fonts/font = SubResource( 5 )
+text = "To je primer dialoga!
+:A res?
+
+Ja, res.
+{
+	:::A se lahko vrneva na to odlocitev pozneje?
+	Seveda!
+	
+	::Kako ti je ime?
+	Hmmm.
+	
+	
+	/talking_to Janez
+	Janez. Zakaj?
+	:Ker ti do zdaj to ni pisalo.
+	
+	::Kako si kaj?
+	V redu, pa ti?
+	{
+		::Fucking terrible, thanks for asking.
+		
+		::Sem že bil bolje.
+		
+		::Odlično!
+	}
+	
+	::Stori kaj!
+	Kak magičen trik?
+	:Če poznas kakega.
+	/action magicen_trik
+	Ti je bilo všeč?
+	:Ampak nič se ni zgodilo...
+	Bi rad, da ti ga se enkrat pokazem?
+	/action drugi_magicen_trik
+	
+	::Pitch demo.
+	
+	These are default other settings.
+	;These are default anon settings.
+	:These are default player settings.
+	/pitch player low
+	/speed player low
+	:This is low pitch. It's raining, it's pouring, Emperor Emyhr is snoring, he hit his head when he went to bed, and wet himself come morning.
+	/pitch other medium
+	/speed other medium
+	This is medium pitch. It's raining, it's pouring, Emperor Emyhr is snoring, he hit his head when he went to bed, and wet himself come morning.
+	/pitch anon high
+	/speed anon high
+	;This is high pitch. It's raining, it's pouring, Emperor Emyhr is snoring, he hit his head when he went to bed, and wet himself come morning.
+}"
+highlight_current_line = true
+show_line_numbers = true
+draw_tabs = true
+fold_gutter = true
+wrap_enabled = true
+minimap_draw = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+margin_left = 1064.0
+margin_top = 25.0
+margin_right = 1250.0
+margin_bottom = 657.0
+custom_constants/separation = 16
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+margin_top = 9.0
+margin_right = 186.0
+margin_bottom = 23.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "Upravljate z:"
+
+[node name="Name" type="Label" parent="VBoxContainer"]
+margin_top = 59.0
+margin_right = 186.0
+margin_bottom = 73.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "neshranjenim dialogom"
+
+[node name="Save" type="Button" parent="VBoxContainer"]
+margin_top = 99.0
+margin_right = 186.0
+margin_bottom = 132.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+shortcut = SubResource( 2 )
+text = "Shrani"
+
+[node name="Save as" type="Button" parent="VBoxContainer"]
+margin_top = 148.0
+margin_right = 186.0
+margin_bottom = 182.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+shortcut = SubResource( 4 )
+text = "Shrani kot"
+
+[node name="Load" type="Button" parent="VBoxContainer"]
+margin_top = 198.0
+margin_right = 186.0
+margin_bottom = 231.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Odpri"
+
+[node name="Play" type="Button" parent="VBoxContainer"]
+margin_top = 247.0
+margin_right = 186.0
+margin_bottom = 281.0
+hint_tooltip = "dialog se lahko igra, le če je ta preveden"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Igraj"
+
+[node name="SayLine" type="VBoxContainer" parent="VBoxContainer"]
+margin_top = 297.0
+margin_right = 186.0
+margin_bottom = 632.0
+mouse_filter = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+script = ExtResource( 3 )
+
+[node name="Tween" type="Tween" parent="VBoxContainer/SayLine"]
+
+[node name="FileDialog" type="FileDialog" parent="."]
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+margin_right = 2.0
+margin_bottom = 4.0
+popup_exclusive = true
+dialog_hide_on_ok = true
+dialog_autowrap = true
+access = 2
+filters = PoolStringArray( "*.txt" )
+current_dir = "/GodotProjects/Forgettable"
+current_path = "/GodotProjects/Forgettable/"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DialoguePlayer" parent="." instance=ExtResource( 1 )]
+
+[connection signal="pressed" from="VBoxContainer/Save" to="." method="save"]
+[connection signal="pressed" from="VBoxContainer/Save as" to="." method="save_as"]
+[connection signal="pressed" from="VBoxContainer/Load" to="." method="open"]
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="play"]
+[connection signal="file_selected" from="FileDialog" to="." method="file_chosen"]

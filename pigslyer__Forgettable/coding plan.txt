@@ -1,0 +1,8 @@
+add shotgun, with long and wide flashlight
+rotatable items (fuck me)
+add more floor tiles
+add enemy spawn in storage
+improve shy one ai
+add medical wing
+implement dialogue
+enpritten dialogue player
